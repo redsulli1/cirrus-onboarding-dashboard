@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cirrus Onboarding Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Property selector">
+        <div class="brand-block">
+          <div class="brand-mark">C</div>
+          <div>
+            <p class="eyebrow">Cirrus</p>
+            <h1>Onboarding Dashboard</h1>
+          </div>
+        </div>
+
+        <label class="field-label" for="propertySearch">Property</label>
+        <input id="propertySearch" class="search-input" type="search" autocomplete="off" placeholder="Search properties">
+        <select id="propertySelect" class="property-select" size="14" aria-label="Properties"></select>
+
+        <dl class="dataset-meta">
+          <div>
+            <dt>Properties</dt>
+            <dd id="propertyCount">0</dd>
+          </div>
+          <div>
+            <dt>Source rows</dt>
+            <dd id="sourceRowCount">0</dd>
+          </div>
+          <div>
+            <dt>Refreshed</dt>
+            <dd id="refreshedDate">-</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <main class="dashboard">
+        <section class="property-header">
+          <div>
+            <p class="eyebrow">Selected property</p>
+            <h2 id="propertyName">-</h2>
+          </div>
+          <div class="header-actions">
+            <button id="copyPacket" class="primary-button" type="button">Copy Packet</button>
+          </div>
+        </section>
+
+        <nav class="tabs" aria-label="Dashboard sections">
+          <button class="tab-button is-active" data-tab="onboarding" type="button">Onboarding Info</button>
+          <button class="tab-button" data-tab="checklist" type="button">Checklist</button>
+        </nav>
+
+        <div id="onboardingPanel" class="tab-panel is-active">
+          <section class="summary-grid onboarding-summary" aria-label="Implementation summary">
+            <article class="summary-panel">
+              <p class="panel-label">Community ID</p>
+              <div class="copy-row">
+                <strong id="communityId">-</strong>
+                <button class="icon-button" data-copy-target="communityId" type="button" aria-label="Copy community ID">Copy</button>
+              </div>
+            </article>
+            <article class="summary-panel">
+              <p class="panel-label">Prospect Destination</p>
+              <div class="copy-row">
+                <strong id="prospectDestination">-</strong>
+                <button class="icon-button" data-copy-target="prospectDestination" type="button" aria-label="Copy prospect destination">Copy</button>
+              </div>
+            </article>
+            <article class="summary-panel">
+              <p class="panel-label">Resident Destination</p>
+              <div class="copy-row">
+                <strong id="residentDestination">-</strong>
+                <button class="icon-button" data-copy-target="residentDestination" type="button" aria-label="Copy resident destination">Copy</button>
+              </div>
+            </article>
+            <article class="summary-panel website-tile">
+              <p class="panel-label">Property Website URL</p>
+              <div class="copy-row">
+                <strong id="propertyWebsiteUrl">-</strong>
+                <button class="icon-button" data-copy-target="propertyWebsiteUrl" type="button" aria-label="Copy property website URL">Copy</button>
+              </div>
+            </article>
+            <article class="summary-panel source-count-tile">
+              <p class="panel-label">Tracking Sources</p>
+              <strong id="sourceCount">0</strong>
+            </article>
+          </section>
+
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Website assets</p>
+                <h3>Doorway setup</h3>
+              </div>
+            </div>
+            <div class="snippet-layout">
+              <div class="snippet-block">
+                <div class="snippet-title">
+                  <span>Head snippet</span>
+                  <button class="icon-button" data-copy-target="headSnippet" type="button">Copy</button>
+                </div>
+                <pre id="headSnippet" class="code-block"></pre>
+              </div>
+              <div class="snippet-stack">
+                <div class="snippet-block compact">
+                  <div class="snippet-title">
+                    <span>Contact button</span>
+                    <button class="icon-button" data-copy-target="contactButton" type="button">Copy</button>
+                  </div>
+                  <pre id="contactButton" class="code-block"></pre>
+                </div>
+                <div class="snippet-block compact">
+                  <div class="snippet-title">
+                    <span>Scheduling button</span>
+                    <button class="icon-button" data-copy-target="schedulingButton" type="button">Copy</button>
+                  </div>
+                  <pre id="schedulingButton" class="code-block"></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Tracking setup</p>
+                <h3>Source directory</h3>
+              </div>
+              <input id="sourceSearch" class="table-search" type="search" autocomplete="off" placeholder="Filter sources">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Knock Tracking URL</th>
+                  </tr>
+                </thead>
+                <tbody id="sourceRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="checklistPanel" class="tab-panel">
+          <section class="summary-grid tracker-summary" aria-label="Tracker summary">
+            <article class="summary-panel">
+              <p class="panel-label">Portfolio Progress</p>
+              <strong id="portfolioProgress">0 / 0</strong>
+            </article>
+            <article class="summary-panel">
+              <p class="panel-label">Current Status</p>
+              <strong id="propertyStatus">Not Started</strong>
+            </article>
+            <article class="summary-panel">
+              <p class="panel-label">Checklist</p>
+              <strong id="checklistProgress">0 / 0</strong>
+            </article>
+            <article class="summary-panel">
+              <p class="panel-label">Completed</p>
+              <strong id="statusCompletedDate">-</strong>
+              <span id="statusCompletedBy" class="meta-line">-</span>
+            </article>
+          </section>
+
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Implementation tracker</p>
+                <h3>Property checklist</h3>
+              </div>
+              <div class="status-actions">
+                <button id="exportProgress" class="secondary-button" type="button">Export Tracker</button>
+                <label class="secondary-button file-button" for="importProgress">Import Tracker</label>
+                <input id="importProgress" class="visually-hidden" type="file" accept="application/json,.json">
+              </div>
+            </div>
+            <div class="status-controls">
+              <label class="field-label" for="completedBy">Completed by</label>
+              <input id="completedBy" class="compact-input" type="text" autocomplete="name" placeholder="Name">
+              <label class="field-label" for="completedDate">Completed date</label>
+              <input id="completedDate" class="compact-input date-input" type="date">
+              <button id="markComplete" class="primary-button" type="button">Mark Complete</button>
+            </div>
+            <div class="checklist-panel" id="checklistItems"></div>
+          </section>
+
+          <section class="content-band">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Portfolio rollout</p>
+                <h3>Completion status</h3>
+              </div>
+              <input id="statusSearch" class="table-search" type="search" autocomplete="off" placeholder="Filter properties">
+            </div>
+            <div class="table-wrap">
+              <table class="status-table">
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Status</th>
+                    <th>Checklist</th>
+                    <th>Completed Date</th>
+                    <th>Completed By</th>
+                  </tr>
+                </thead>
+                <tbody id="statusRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
